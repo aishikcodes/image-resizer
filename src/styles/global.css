@@ -572,6 +572,53 @@ output { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--acce
   box-shadow: var(--shadow-sm);
 }
 
+/* ───────────────────────── SEO content ───────────────────────── */
+.seo { margin-top: 56px; }
+.seo-title {
+  font-size: clamp(1.5rem, 4vw, 1.95rem);
+  letter-spacing: -0.02em; text-align: center; margin: 0 0 12px;
+}
+.seo-lead {
+  max-width: 640px; margin: 0 auto 28px; text-align: center;
+  color: var(--text-soft); font-size: clamp(0.98rem, 2.2vw, 1.08rem);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+.feature {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s, border-color 0.2s;
+}
+.feature:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+.feature h3 { margin: 0 0 6px; font-size: 1.02rem; letter-spacing: -0.01em; }
+.feature p { margin: 0; color: var(--text-soft); font-size: 0.9rem; }
+
+/* FAQ */
+.faq { margin-top: 48px; }
+.faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.faq-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.faq-item[open] { border-color: var(--border-strong); }
+.faq-item summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 18px; font-weight: 700; font-size: 0.98rem;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:focus-visible { box-shadow: var(--ring); }
+.faq-chevron { flex: 0 0 auto; color: var(--text-faint); transition: transform 0.25s var(--ease); }
+.faq-item[open] .faq-chevron { transform: rotate(180deg); }
+.faq-item > p { margin: 0; padding: 0 18px 18px; color: var(--text-soft); font-size: 0.92rem; }
+
 /* ───────────────────────── Footer ───────────────────────── */
 .site-footer { text-align: center; padding: 30px 20px 40px; color: var(--text-soft); font-size: 0.88rem; }
 .site-footer a { color: var(--accent); font-weight: 600; text-decoration: none; }

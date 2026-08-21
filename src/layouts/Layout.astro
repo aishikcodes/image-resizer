@@ -4,12 +4,74 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  /** Absolute or root-relative path for the social share image. */
+  image?: string;
+  /** Set true on pages that should not be indexed. */
+  noindex?: boolean;
 }
 
 const {
-  title = 'Resizr — Free, Private Image Resizer',
-  description = 'Resize, convert and compress images right in your browser. Nothing is uploaded — your photos never leave your device. Free, fast and works offline.',
+  title = 'Free Image Resizer – Resize Images Online in KB, Pixels & cm',
+  description = 'Free online image resizer. Resize, compress & convert images by pixels, %, KB or cm — JPG, PNG, WebP. Bulk resize right in your browser, with no uploads.',
+  image = '/og-image.png',
+  noindex = false,
 } = Astro.props;
+
+// Astro.site is set in astro.config.mjs — these resolve to absolute URLs.
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL(image, Astro.site);
+const ogAlt =
+  'Resizr — free image resizer: resize, compress and convert images in your browser';
+
+const keywords = [
+  'image resizer',
+  'free image resizer',
+  'online image resizer',
+  'resize image online',
+  'bulk image resizer',
+  'image resizer in kb',
+  'resize image to 100kb',
+  'image resizer in cm',
+  'photo resizer',
+  'picture resizer',
+  'resize jpg',
+  'resize png',
+  'resize webp',
+  'image compressor',
+  'image size reducer',
+  'resize image by pixels',
+  'resize image without losing quality',
+].join(', ');
+
+const robots = noindex
+  ? 'noindex, nofollow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+// WebApplication structured data — describes the tool to search engines.
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Resizr — Free Image Resizer',
+  alternateName: 'Image Resizer',
+  url: canonicalURL.href,
+  description,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Web browser (Windows, macOS, Linux, Android, iOS)',
+  browserRequirements: 'Requires JavaScript and HTML5 Canvas support.',
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  featureList: [
+    'Resize images by pixels, percentage or preset size',
+    'Reduce image file size in KB (100 KB, 200 KB, 500 KB, 1 MB)',
+    'Resize images in centimetres for prints and documents',
+    'Bulk resize multiple images at once and download as a ZIP',
+    'Convert between JPG, PNG and WebP',
+    '100% private — images are processed on your device and never uploaded',
+  ],
+  image: ogImageURL.href,
+  screenshot: ogImageURL.href,
+};
 ---
 
 <!doctype html>
@@ -17,12 +79,52 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary meta -->
+    <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="Resizr" />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Icons, manifest & theming -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="application-name" content="Resizr" />
+    <meta name="apple-mobile-web-app-title" content="Resizr" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#6366f1" />
-    <title>{title}</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Resizr" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:secure_url" content={ogImageURL} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+
+    <!-- Structured data -->
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(webAppSchema)} />
+
+    {/* Page-specific <head> additions (e.g. FAQPage schema) */}
+    <slot name="head" />
 
     {/* Set the theme before first paint to avoid a flash of the wrong colours. */}
     <script is:inline>

@@ -1,0 +1,19 @@
+{
+  "name": "Resizr — Free Image Resizer",
+  "short_name": "Resizr",
+  "description": "Free, private image resizer. Resize, compress and convert images right in your browser — nothing is uploaded.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f5fb",
+  "theme_color": "#6366f1",
+  "categories": ["photo", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

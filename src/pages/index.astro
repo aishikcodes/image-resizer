@@ -1,8 +1,57 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+// FAQ content — rendered both as visible text and as FAQPage structured data,
+// so the two always match (a requirement for FAQ rich results).
+const faqs = [
+  {
+    q: 'Is this image resizer really free?',
+    a: 'Yes. Resizr is a 100% free online image resizer with no sign-up, no watermarks and no limit on how many images you resize.',
+  },
+  {
+    q: 'Are my images uploaded to a server?',
+    a: "No. Every image is resized locally in your browser using the HTML canvas, so your photos never leave your device and the tool is completely private. It even keeps working offline once the page has loaded.",
+  },
+  {
+    q: 'How do I resize an image to a specific size in KB, like 100 KB?',
+    a: 'Choose JPG or WebP as the output format, then lower the quality slider and, if needed, the dimensions. Each image shows its new file size live, so you can nudge the settings until it drops under your target — 100 KB, 200 KB, 500 KB or 1 MB.',
+  },
+  {
+    q: 'Can I resize an image in centimetres (cm)?',
+    a: 'Yes — pixels and centimetres are linked by DPI. Multiply the size in cm by your DPI and divide by 2.54 to get pixels (for example, 10 cm at 300 DPI ≈ 1181 px), then enter that value to resize to an exact cm size for prints or documents.',
+  },
+  {
+    q: 'How do I resize multiple images at once?',
+    a: 'Drop or paste as many images as you like. Your settings apply to every image at once, and you can download them one by one or grab them all together as a ZIP — a fast way to bulk resize photos.',
+  },
+  {
+    q: 'Which image formats can I resize and convert?',
+    a: 'You can load JPG, PNG, WebP, GIF, BMP and SVG, and export as JPG, PNG or WebP. That makes Resizr a JPG resizer, PNG resizer and WebP resizer in one tool.',
+  },
+  {
+    q: 'Will resizing reduce the image quality?',
+    a: 'Downscaling keeps images sharp, and the quality slider lets you balance file size against detail. For the best-looking result at a small size, export as WebP or JPG at around 80–90% quality.',
+  },
+  {
+    q: 'Does it work on my phone, Windows PC or Mac?',
+    a: 'Yes. Resizr runs in any modern browser — Chrome, Edge, Firefox and Safari — on Windows, macOS, Linux, Android and iPhone, with no software to install.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 
 <Layout>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+
   <a class="skip-link" href="#dropzone">Skip to the resizer</a>
 
   <!-- ───────────────────────── Header ───────────────────────── -->
@@ -33,10 +82,11 @@ import Layout from '../layouts/Layout.astro';
   <main class="wrap">
     <!-- ───────────────────────── Hero ───────────────────────── -->
     <section class="hero">
-      <h1 class="hero-title">Resize any image <span class="grad">in seconds</span></h1>
+      <h1 class="hero-title">Free <span class="grad">image resizer</span></h1>
       <p class="hero-sub">
-        Drop your photos below to change their size, convert the format, or shrink the file.
-        Everything happens on your own device — nothing is ever uploaded.
+        Resize, compress and convert images online — by pixels, percentage, KB or cm.
+        Free, unlimited and 100% private: everything happens in your browser, so your
+        photos are never uploaded.
       </p>
     </section>
 
@@ -192,12 +242,72 @@ import Layout from '../layouts/Layout.astro';
 
     <!-- ───────────────────────── How it works ───────────────────────── -->
     <section class="how" aria-label="How it works">
-      <h2 class="how-title">Simple enough for anyone</h2>
+      <h2 class="how-title">How to resize an image in 3 steps</h2>
       <ol class="steps">
         <li><span class="step-n">1</span><b>Add images</b><span>Drop, click or paste. As many as you like.</span></li>
         <li><span class="step-n">2</span><b>Choose a size</b><span>Type exact pixels, drag a slider, or tap a preset.</span></li>
         <li><span class="step-n">3</span><b>Download</b><span>Save one image or grab them all as a ZIP.</span></li>
       </ol>
+    </section>
+
+    <!-- ───────────────────────── Features (SEO) ───────────────────────── -->
+    <section class="seo" aria-labelledby="features-title">
+      <h2 id="features-title" class="seo-title">Everything you need to resize images online</h2>
+      <p class="seo-lead">
+        Resizr is a fast, free online image resizer that does the whole job in one place —
+        change the dimensions, shrink the file size and convert the format without installing
+        anything or handing your photos to a server.
+      </p>
+      <div class="feature-grid">
+        <article class="feature">
+          <h3>Resize by pixels, percentage or preset</h3>
+          <p>Set an exact width and height in pixels, scale from 1% to 200%, or tap a preset up to 2K. Lock the aspect ratio to resize images without distortion.</p>
+        </article>
+        <article class="feature">
+          <h3>Reduce image size in KB</h3>
+          <p>Compress a photo to 100 KB, 200 KB, 500 KB or 1 MB. Choose JPG or WebP, tune the quality slider and watch the live file-size readout reach your target.</p>
+        </article>
+        <article class="feature">
+          <h3>Resize images in cm</h3>
+          <p>Need a size in centimetres for a print, document or passport photo? Convert cm to pixels at your chosen DPI and resize to the exact dimensions you need.</p>
+        </article>
+        <article class="feature">
+          <h3>Bulk image resizer</h3>
+          <p>Resize multiple images at once — your settings apply to every file, then download them individually or all together as a single ZIP.</p>
+        </article>
+        <article class="feature">
+          <h3>Resize JPG, PNG &amp; WebP</h3>
+          <p>Convert while you resize: keep transparency with PNG, get the smallest file with JPG, or the best of both with modern WebP.</p>
+        </article>
+        <article class="feature">
+          <h3>Sizes for social &amp; documents</h3>
+          <p>Get the right dimensions for Instagram, Facebook, LinkedIn and YouTube, plus website banners and passport or visa photos.</p>
+        </article>
+        <article class="feature">
+          <h3>100% private — no upload</h3>
+          <p>Your images are processed on your device with the browser's canvas and never leave it. It even keeps working offline.</p>
+        </article>
+        <article class="feature">
+          <h3>Free &amp; unlimited</h3>
+          <p>No accounts, no quotas and no watermarks — resize as many photos and pictures as you like, completely free.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── FAQ (SEO) ───────────────────────── -->
+    <section class="seo faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="seo-title">Image resizer FAQ</h2>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary>
+              <span>{f.q}</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="m7 10 5 5 5-5z"></path></svg>
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
     </section>
   </main>
 
