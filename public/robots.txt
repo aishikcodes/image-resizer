@@ -1,0 +1,6 @@
+# robots.txt for Resizr — https://re-size-image.com
+# Everything is public and indexable.
+User-agent: *
+Allow: /
+
+Sitemap: https://re-size-image.com/sitemap.xml
