@@ -1,0 +1,20 @@
+{
+  "name": "image-resizer",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "A fast, private, 100% in-browser image resizer built with Astro.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.2.4"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

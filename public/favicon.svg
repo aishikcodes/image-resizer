@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#g)"/>
+  <!-- Two overlapping frames suggesting "resize" -->
+  <rect x="15" y="15" width="22" height="22" rx="4" fill="none" stroke="#fff" stroke-width="3.2" opacity="0.55"/>
+  <rect x="27" y="27" width="22" height="22" rx="4" fill="none" stroke="#fff" stroke-width="3.2"/>
+  <!-- Resize arrow in the small frame corner -->
+  <path d="M44 44 L44 36 M44 44 L36 44" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+</svg>
