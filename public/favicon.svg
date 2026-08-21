@@ -1,14 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Resizr — image resizer">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <!-- Brand badge gradient (indigo → violet) -->
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#6366f1"/>
+      <stop offset=".55" stop-color="#7c5cf6"/>
       <stop offset="1" stop-color="#a855f7"/>
     </linearGradient>
+    <!-- Photo "sky" gradient -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef2ff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <!-- Glossy top highlight for an app-icon feel -->
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".28"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Clip so the picture contents stay inside the rounded card -->
+    <clipPath id="card">
+      <rect x="11" y="12" width="28" height="22" rx="4.5"/>
+    </clipPath>
   </defs>
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#g)"/>
-  <!-- Two overlapping frames suggesting "resize" -->
-  <rect x="15" y="15" width="22" height="22" rx="4" fill="none" stroke="#fff" stroke-width="3.2" opacity="0.55"/>
-  <rect x="27" y="27" width="22" height="22" rx="4" fill="none" stroke="#fff" stroke-width="3.2"/>
-  <!-- Resize arrow in the small frame corner -->
-  <path d="M44 44 L44 36 M44 44 L36 44" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Rounded badge -->
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#badge)"/>
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#shine)"/>
+
+  <!-- The image: a photo card with a sun and mountains -->
+  <rect x="11" y="12" width="28" height="22" rx="4.5" fill="url(#sky)"/>
+  <g clip-path="url(#card)">
+    <circle cx="19" cy="20" r="3.4" fill="#fbbf24"/>
+    <path d="M11 34 L20 24 L25.5 29 L31 24.5 L39 34 Z" fill="#7c3aed"/>
+    <path d="M25 34 L31 27 L39 34 Z" fill="#a855f7"/>
+  </g>
+
+  <!-- Resize handle: a bold double-headed diagonal arrow on the gradient corner -->
+  <g fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M37 37 L50 50"/>
+    <path d="M37 44 L37 37 L44 37"/>
+    <path d="M50 43 L50 50 L43 50"/>
+  </g>
 </svg>
